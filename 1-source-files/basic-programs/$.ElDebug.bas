@@ -4,8 +4,8 @@ REM By Mark Moxon
 max%=99
 DIM cblock% 40,tblock% 40,rxbuffer% 40
 DIM fstation%(4),fnetwork%(4),fport%(4),fname$(4)
-DIM dM$(5):dM$(0)="BBC B+":dM$(1)="Master":dM$(2)="6502SP"
-dM$(3)="BBC B":dM$(4)="Archimedes":dM$(5)="Electron"
+DIM dM$(6):dM$(0)="BBC SRAM":dM$(1)="Master":dM$(2)="6502SP"
+dM$(3)="BBC B":dM$(4)="Archimedes":dM$(5)="Electron":dM$(6)="BBC B+"
 DIM dC$(3):dC$(0)="Docked":dC$(1)="Green":dC$(2)="Yellow":dC$(3)="Red"
 DIM dL$(2):dL$(0)="Clean":dL$(1)="Offender":dL$(2)="Fugitive"
 DIM cname$(24):cname$(0)="ALEX":cname$(1)="ELYSSIA":cname$(2)="JAMESON"
@@ -279,7 +279,7 @@ DEF PROCinitTestCmdrs
   kills%(I%)=0
   deaths%(I%)=0
   credits%(I%)=1000
-  machine%(I%)=RND(5)-1
+  machine%(I%)=RND(7)-1
   network%(I%)=RND(127)
   station%(I%)=RND(250)
   PROCsendCmdr(I%)

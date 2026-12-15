@@ -7,7 +7,7 @@ DIM rowCmdr%(max%,1),rowUpdt%(max%)
 DIM name$(max%),kills%(max%),deaths%(max%)
 DIM credits%(max%),condition%(max%),legal%(max%)
 DIM machine%(max%),network%(max%),station%(max%)
-DIM M$(5):M$(0)="B+":M$(1)="M ":M$(2)="SP":M$(3)="B ":M$(4)="A ":M$(5)="E "
+DIM M$(6):M$(0)="BS":M$(1)="M ":M$(2)="SP":M$(3)="B ":M$(4)="A ":M$(5)="E ":M$(6)="BP"
 DIM C$(3):C$(0)=CHR$(151):C$(1)=CHR$(146):C$(2)=CHR$(147):C$(3)=CHR$(145)
 DIM L$(2):L$(0)=CHR$(130)+"Cln":L$(1)=CHR$(131)+"Off":L$(2)=CHR$(129)+"Fug"
 DIM cblock% 40,tblock% 40,rxbuffer% 40
@@ -138,7 +138,7 @@ DEF FNupdateCmdr(cm%)
  deaths%(cm%)=newdeaths%
  credits%(cm%)=rxbuffer%!12
  IF credits%(cm%)<0 THEN credits%(cm%)=0
- machine%(cm%)=FNlimit(rxbuffer%?16,5)
+ machine%(cm%)=FNlimit(rxbuffer%?16,6)
  station%(cm%)=cblock%?3
  network%(cm%)=cblock%?4
  rowUpdt%(rowCmdr%(cm%,sort%))=1

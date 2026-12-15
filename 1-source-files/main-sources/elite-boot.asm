@@ -336,6 +336,9 @@
  CPX #0                 \ If X = 0 then this is an Electron, so jump to electron
  BEQ electron           \ to load the Acorn Electron version
 
+ CPX #2                 \ If X = 2 then this is a BBC Micro B+, so jump to
+ BEQ bplus              \ bplus to load the BBC Micro B+ version
+
  CPX #3                 \ If X < 3 or X > 5 then this is not a BBC Master so
  BCC bbc                \ jump to bbc to load the BBC Micro version
  CPX #6
@@ -355,6 +358,24 @@
  LDY #'E'
 
  JMP RunElite           \ Run the BBC Master version of Elite over Econet,
+                        \ returning from the subroutine using a tail call
+
+.bplus
+
+                        \ This is a BBC Micro B+
+
+ JSR PrintLoadMessage   \ Print "Loading Elite over Econet for the" and a
+                        \ carriage return
+
+ LDA #LO(bplusText)     \ Set ZP(1 0) to the text at bplusText ("BBC Micro
+ STA ZP                 \ B+...")
+ LDA #HI(bplusText)
+ STA ZP+1
+
+ LDX #'P'               \ Set X and Y so that RunElite does a *RUN ELTPE command
+ LDY #'E'
+
+ JMP RunElite           \ Run the BBC Micro B+ version of Elite over Econet,
                         \ returning from the subroutine using a tail call
 
 .bbc
@@ -1164,6 +1185,20 @@
 .bbcText
 
  EQUS "BBC Micro..."
+ EQUB 0
+
+\ ******************************************************************************
+\
+\       Name: bplusText
+\       Type: Variable
+\   Category: Loader
+\    Summary: Message for loading the BBC Micro B+ version
+\
+\ ******************************************************************************
+
+.bplusText
+
+ EQUS "BBC Micro B+..."
  EQUB 0
 
 \ ******************************************************************************

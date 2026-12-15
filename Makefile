@@ -15,12 +15,14 @@ build-ssd:
 	$(BEEBASM) -i 1-source-files/main-sources/elite-boot.asm -v >> 3-assembled-output/compile.txt
 	$(BEEBASM) -i 1-source-files/main-sources/elite-disc-1.asm -do 3-assembled-output/side1.ssd
 	$(BEEBASM) -i 1-source-files/main-sources/elite-disc-2.asm -do 3-assembled-output/side2.ssd
+	$(BEEBASM) -i 1-source-files/main-sources/elite-disc-3.asm -do 3-assembled-output/side3.ssd -title "ELITE B+"
 
 .PHONY:build-dsd
 build-dsd:
 	$(DISC) create $(DSD) --title "E L I T E"
 	$(DISC) cp -r "3-assembled-output/side1.ssd:*" $(DSD)
 	$(DISC) cp -r "3-assembled-output/side2.ssd:*" $(DSD)::2.
+	cp 3-assembled-output/side3.ssd 4-compiled-game-discs/elite-over-econet-bplus.ssd
 
 .PHONY:build-l3fs
 build-l3fs:
@@ -36,9 +38,12 @@ endif
 	$(DISC) cp -r --access WR/ "$(DSD)::2.C.MAX" "$(L3FS):afs:$$.ELITE.EliteCmdrs.MAX"
 	$(DISC) cp -r --access R/R "$(DSD)::0.G.*" "$(L3FS):afs:$$.EliteGame."
 	$(DISC) cp -r --access R/R "$(DSD)::2.G.*" "$(L3FS):afs:$$.EliteGame."
+	$(DISC) cp -r --access R/R "3-assembled-output/side3.ssd:G.*" "$(L3FS):afs:$$.EliteGame."
 	$(DISC) cp -r --access R/R "$(DSD)::2.D.*" "$(L3FS):afs:$$.EliteGame.D."
 	$(DISC) cp -r --access R/R "$(DSD)::2.L.*" "$(L3FS):afs:$$.Library."
 	$(DISC) cp -r --access R/R "$(DSD)::2.L.*" "$(L3FS):afs:$$.Library1."
+	$(DISC) cp -r --access R/R "3-assembled-output/side3.ssd:L.*" "$(L3FS):afs:$$.Library."
+	$(DISC) cp -r --access R/R "3-assembled-output/side3.ssd:L.*" "$(L3FS):afs:$$.Library1."
 
 .PHONY:b2
 b2:
