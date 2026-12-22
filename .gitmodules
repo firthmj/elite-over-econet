@@ -12,5 +12,6 @@
 	url = https://github.com/markmoxon/elite-source-code-acorn-electron.git
 [submodule "elite-source-code-bbc-micro-b-plus"]
 	path = elite-source-code-bbc-micro-b-plus
-	url = https://github.com/CHANGE-ME/elite-compendium-bbc-micro-b-plus.git
+#	url = https://github.com/CHANGE-ME/elite-compendium-bbc-micro-b-plus.git
+	url = https://github.com/firthmj/elite-source-code-bbc-master.git
 	branch = b-plus-econet
