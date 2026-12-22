@@ -6,6 +6,15 @@ L3FS=4-compiled-game-discs/elite-over-econet-scsi0.dat
 .PHONY:all
 all: build-ssd build-dsd build-l3fs
 
+# Rebuild the BBC Micro B+ binaries in the B+ submodule. The Econet disc scripts
+# use the binaries that are already committed in that submodule, so this is only
+# needed if you change the B+ source code. Set BEEBASM if beebasm is not on your
+# path (use an absolute path, as this runs make in the submodule's directory)
+.PHONY:build-bplus
+build-bplus:
+	$(MAKE) -C elite-source-code-bbc-micro-b-plus BEEBASM="$(BEEBASM)" PYTHON=python3 \
+	    verify=no encrypt=no match=no delta14b=FALSE econet=yes
+
 .PHONY:build-ssd
 build-ssd:
 	$(BEEBASM) -i 1-source-files/main-sources/elite-readme.asm

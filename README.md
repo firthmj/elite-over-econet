@@ -28,6 +28,30 @@ This repository contains submodules for each of the individual programs on the d
 
 The repository builds a DSD disc image for installing Elite over Econet, and it also builds a Level 3 File Server hard disc image with Elite over Econet pre-installed. Both disc images are created using the [oaknut-disc Python tool](https://rob-smallshire.github.io/oaknut/disc/index.html), which can be installed using `pip install oaknut-disc` (pipx, uv and uvx are also supported).
 
+### Building
+
+Clone the repository with its submodules, then build the disc images:
+
+```
+git clone --recurse-submodules https://github.com/markmoxon/elite-over-econet.git
+cd elite-over-econet
+make build-ssd BEEBASM=/path/to/beebasm
+```
+
+The submodules contain their own pre-built binaries, so this step only needs [BeebAsm](https://github.com/stardot/beebasm). It produces the SSD images for each side of the DSD (`side1.ssd` and `side2.ssd`) and the BBC Micro B+ top-up disc (`side3.ssd`). Running `make` with no target also builds the DSD and Level 3 File Server images, which needs the oaknut-disc tool.
+
+### BBC Micro B+
+
+The BBC Micro B+ version is the BBC Master version of Elite running on a B+, with Econet file access and the scoreboard added. A B+ needs a sideways RAM bank (the scoreboard code lives in the top 4K of the bank). There isn't room for the B+ files on the two sides of the DSD, so they are on a separate top-up disc, `side3.ssd`, together with an updated `L.Elite` boot loader that runs the B+ version automatically when it detects a B+. Copy the `G.` files into the `EliteGame` directory and `L.Elite` into the `Library` and `Library1` directories on the file server (the L3FS image build does this for you).
+
+The B+ binaries are committed in the `elite-source-code-bbc-micro-b-plus` submodule, so you only need to rebuild them if you change the B+ source code. To do that, run:
+
+```
+make build-bplus BEEBASM=/path/to/beebasm
+```
+
+BeebAsm needs to be given as an absolute path for this step, or be on your path. The B+ build also needs Python 3.
+
 See the individual subprojects for more information.
 
 * [BBC Micro disc Elite](https://github.com/markmoxon/elite-source-code-bbc-micro-disc)
