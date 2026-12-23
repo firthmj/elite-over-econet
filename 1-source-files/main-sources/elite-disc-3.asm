@@ -27,8 +27,10 @@
 \ Econet. There isn't enough room for the B+ files on the two sides of the main
 \ DSD, so they are supplied on this separate disc, together with the updated
 \ L.Elite boot loader that runs them automatically when it detects a BBC Micro
-\ B+. Copy the G.* files into the Econet game directory (EliteGame) and L.Elite
-\ into the Econet library directories (Library and Library1).
+\ B+, and updated copies of the ElScore and ElDebug scoreboard programs that
+\ know about the B+. Copy the G.* files into the Econet game directory
+\ (EliteGame) and L.Elite into the Econet library directories (Library and
+\ Library1).
 \
 \ The B+ version needs a sideways RAM bank (it uses the top 4K of the bank for
 \ the scoreboard code), and it uses the same commander files as the other
@@ -48,3 +50,11 @@
  PUTFILE "elite-source-code-bbc-micro-b-plus/3-assembled-output/BCODE.bin", "G.ELTPC", &FF1200, &FF2A29
  PUTFILE "elite-source-code-bbc-micro-b-plus/3-assembled-output/BSCORE.bin", "G.ELTPS", &000000, &000000
  PUTFILE "3-assembled-output/Elite.bin", "L.Elite", &002400, &002400
+
+\ Updated scoreboard programs (tokenised BASIC). These add machine type 6 (BBC
+\ Micro B+, shown as "BP") to ElScore and ElDebug. They are built from the same
+\ source files as the copies on the second side of the DSD, so copy these over
+\ the older versions in the EliteGame directory
+
+ PUTBASIC "1-source-files/basic-programs/$.ElScore.bas", "G.ElScore"
+ PUTBASIC "1-source-files/basic-programs/$.ElDebug.bas", "G.ElDebug"

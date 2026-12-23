@@ -47,7 +47,7 @@ endif
 	$(DISC) cp -r --access WR/ "$(DSD)::2.C.MAX" "$(L3FS):afs:$$.ELITE.EliteCmdrs.MAX"
 	$(DISC) cp -r --access R/R "$(DSD)::0.G.*" "$(L3FS):afs:$$.EliteGame."
 	$(DISC) cp -r --access R/R "$(DSD)::2.G.*" "$(L3FS):afs:$$.EliteGame."
-	$(DISC) cp -r --access R/R "3-assembled-output/side3.ssd:G.*" "$(L3FS):afs:$$.EliteGame."
+	$(DISC) cp -r --access R/R "3-assembled-output/side3.ssd:G.ELTP*" "$(L3FS):afs:$$.EliteGame."
 	$(DISC) cp -r --access R/R "$(DSD)::2.D.*" "$(L3FS):afs:$$.EliteGame.D."
 	$(DISC) cp -r --access R/R "$(DSD)::2.L.*" "$(L3FS):afs:$$.Library."
 	$(DISC) cp -r --access R/R "$(DSD)::2.L.*" "$(L3FS):afs:$$.Library1."

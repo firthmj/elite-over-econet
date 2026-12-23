@@ -42,7 +42,7 @@ The submodules contain their own pre-built binaries, so this step only needs [Be
 
 ### BBC Micro B+
 
-The BBC Micro B+ version is the BBC Master version of Elite running on a B+, with Econet file access and the scoreboard added. A B+ needs a sideways RAM bank (the scoreboard code lives in the top 4K of the bank). There isn't room for the B+ files on the two sides of the DSD, so they are on a separate top-up disc, `side3.ssd`, together with an updated `L.Elite` boot loader that runs the B+ version automatically when it detects a B+. Copy the `G.` files into the `EliteGame` directory and `L.Elite` into the `Library` and `Library1` directories on the file server (the L3FS image build does this for you).
+The BBC Micro B+ version is the BBC Master version of Elite running on a B+, with Econet file access and the scoreboard added. A B+ needs a sideways RAM bank (the scoreboard code lives in the top 4K of the bank). There isn't room for the B+ files on the two sides of the DSD, so they are on a separate top-up disc, `side3.ssd`, together with an updated `L.Elite` boot loader that runs the B+ version automatically when it detects a B+, and updated copies of the `ElScore` and `ElDebug` scoreboard programs that recognise the B+ as machine type 6 ("BP"). Copy the `G.` files into the `EliteGame` directory and `L.Elite` into the `Library` and `Library1` directories on the file server (the L3FS image build does this for you).
 
 The B+ binaries are committed in the `elite-source-code-bbc-micro-b-plus` submodule, so you only need to rebuild them if you change the B+ source code. To do that, run:
 
